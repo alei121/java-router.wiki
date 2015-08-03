@@ -31,6 +31,7 @@ The plan is to have TCP and OSPF available also.
 
 #Build
 The code uses scons to build. Testing has been done with VMWare using multiple VMs and custom networks.
+
 ###Environment
 A small amount of native is required for raw socket. This native code is currently written for Linux only.
 For reference my build environment is Ubuntu 14.04 running in VMWare Fusion.
@@ -42,6 +43,7 @@ For reference my build environment is Ubuntu 14.04 running in VMWare Fusion.
   ** openssh server
 
 Additional package to install:
+
     sudo apt-get install subversion
     sudo apt-get install scons
     sudo apt-get install openjdk-7-jdk 
@@ -49,11 +51,11 @@ Additional package to install:
     sudo apt-get install gcc
 
 ###Build
-{{{
-svn checkout http://java-router.googlecode.com/svn/trunk/ java-router-read-only
-cd java-router-read-only
-scons
-}}}
+
+    svn checkout http://java-router.googlecode.com/svn/trunk/ java-router-read-only
+    cd java-router-read-only
+    scons
+
 
 #Samples
  * LearningBridge shows a minimal use case
