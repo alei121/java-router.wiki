@@ -62,3 +62,15 @@ Additional package to install:
  * BridgeWithFilter extends the bridge by intercepting packets
  * RipRouter routes IP packets and learns routes from other routers
 
+## Learning Bridge Sample
+ * Very small code to show basic functionality
+ * Bridges and learns mac addresses from each port
+ * Simplified, so does not handle loops
+
+###Run
+
+    sudo LD_LIBRARY_PATH=build/deploy/lib java -cp "build/deploy/lib/*" code.messy.sample.LearningBridge eth1 eth2
+
+
+###Flow
+![](https://github.com/alei121/java-router/blob/master/images/LearningBridge.png)
