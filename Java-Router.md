@@ -58,11 +58,11 @@ Additional package to install:
 
 
 #Samples
- * LearningBridge shows a minimal use case
- * BridgeWithFilter extends the bridge by intercepting packets
- * RipRouter routes IP packets and learns routes from other routers
+ * "Learning Bridge" shows a minimal use case
+ * "Bridge With Filter" extends the bridge by intercepting packets
+ * "RIP Router" routes IP packets and learns routes from other routers
 
-## Learning Bridge Sample
+##Learning Bridge
  * Very small code to show basic functionality
  * Bridges and learns mac addresses from each port
  * Simplified, so does not handle loops
@@ -71,6 +71,32 @@ Additional package to install:
 
     sudo LD_LIBRARY_PATH=build/deploy/lib java -cp "build/deploy/lib/*" code.messy.sample.LearningBridge eth1 eth2
 
-
 ###Flow
 ![](https://github.com/alei121/java-router/blob/master/images/LearningBridge.png)
+
+
+##Bridge With Filter
+ * Based on LearningBridge
+ * Shows how to intercept packets
+ * Prints all broadcast packets
+
+###Run
+
+    sudo LD_LIBRARY_PATH=build/deploy/lib java -cp "build/deploy/lib/*" code.messy.sample.BridgeWithFilter eth1 eth2
+
+###Flow
+![](https://github.com/alei121/java-router/blob/master/images/BridgeWithFilter.png)
+
+
+##RIP Router
+ * !RipRouter sample can talk to other !RipRouters to build up routing table
+ * !RipProcessor simplified the RIP protocol by just sending and receiving periodic update messages
+ * !RipProcessor does not handle loop current
+ * DHCP and ICMP are also included for easier testing from network clients
+
+###Run
+
+    sudo LD_LIBRARY_PATH=build/deploy/lib java -cp "build/deploy/lib/*" code.messy.sample.RipRouter eth1 10.1.0.1 24 eth2 10.2.0.1 24
+
+###Flow diagram
+![](https://github.com/alei121/java-router/blob/master/images/RipRouter.png)
